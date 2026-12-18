@@ -7,7 +7,7 @@
 <meta name="claude:search" content="출장 중에도 원래 다니던 크로스핏 반과 함께 운동하는 하이브리드 피트니스 서비스 노마짐의 케이스 스터디 포트폴리오. 리서치, 브랜드, 디자인 시스템, 앱과 코치 대시보드 화면, 체험 부스를 어두운 민트 톤의 긴 스크롤 페이지로 보여 주고, 브랜드 영상 재생과 3D 온라인 체험관·프로토타입 링크가 있어요. 비핸스 같은 UX 프로젝트 소개 페이지예요.">
 <meta name="description" content="2026 커넥티드 경험디자인 Team 3 · 출장 중에도 우리 반과 함께 운동하는 하이브리드 크로스핏 서비스 노마짐의 케이스 스터디">
 <meta name="theme-color" content="#0B0E0D">
-<link rel="preload" as="image" href="img/v5/00_hero@2880.webp?v=3" imagesrcset="img/v5/00_hero@1440.webp?v=3 1440w, img/v5/00_hero@2880.webp?v=3 2880w" imagesizes="100vw">
+<link rel="preload" as="image" href="img/v6/00@2880.webp?v=1" imagesrcset="img/v6/00@1440.webp?v=1 1440w, img/v6/00@2880.webp?v=1 2880w" imagesizes="100vw">
 <style>
 :root{--mint:#47E0D4;--bg:#0B0E0D}
 *{box-sizing:border-box}
@@ -79,7 +79,7 @@ button.hit{border:0;padding:0;background:transparent;cursor:pointer}
     <li><a href="#research" data-s>리서치</a></li>
     <li><a href="#brand" data-s>브랜드</a></li>
     <li><a href="#journey" data-s>서비스</a></li>
-    <li><a href="#booth" data-s>체험 부스</a></li>
+    <li><a href="#booth" data-s>체험</a></li>
     <li><a href="https://kbg0705.github.io/noma-gym-online/" target="_blank" rel="noopener">프로토타입 ↗</a></li>
     <li class="keep"><a class="cta" href="#enter">온라인 체험관</a></li>
   </ul></nav>
@@ -98,47 +98,62 @@ const SCEN='https://claude.ai/artifact/BX1kpmwAYveKQGdVNML96L';   // 시나리�
 // 섹션 위 체험 버튼 [링크, 글자, 위치(c=가운데 / r=오른쪽), 세로 중심(1920 기준)]
 // [파일, 높이(1920 기준), 대체 텍스트, 앵커, 클릭 영역 [x,y,w,h,링크,이름,모양]]
 const S=[
- ['00_hero',1660,'NOMA GYM — 어디에 있든, 우리 반과 함께. 소라 코치 앞에서 서울 회원과 원격 회원 홀로그램이 한 반으로 운동하는 장면. 기간 · 팀 · 결과물','top'],
- ['01_overview',560,'프로젝트 개요','overview'],
- ['02_background',1112,'배경','research'],
- ['03_hmw',820,'How Might We'],
- ['04_research',1112,'사용자 리서치'],
- ['05_persona',1290,'페르소나'],
- ['06_journey',1243,'저니맵 · 출장 확정부터 우리 반 복귀까지, 정현의 하루'],
- ['07_solution',1060,'솔루션'],
- ['08_core',942,'핵심 가치 · 회원은 끊기지 않고, 코치는 놓치지 않아요'],
- ['09_blueprint',941,'서비스 블루프린트 · AI가 먼저 돕고, 어려우면 사람 코치에게 넘겨요'],
- ['10_brand',1780,'브랜드 · 네이밍과 로고','brand'],
- ['11_ds',1850,'디자인 시스템'],
- ['12_space',1514,'공간 디자인 · 서울 그룹 존과 도쿄 1인 존'],
- ['13_ch1',520,'운동 가기 전, 정현의 아침을 준비해요','journey',[],[[SCEN,'정현의 하루 보기','c',352]]],
- ['14_app_prep',1260,'앱 · 준비'],
- ['15_app_home',1590,'앱 · 홈'],
- ['16_ch2',520,'운동하는 동안, 도쿄와 서울이 한 반이 돼요',null,[],[[SCEN,'소라의 수업 보기','c',352]]],
- ['17_tokyo',1821,'도쿄 원격 존'],
- ['18_glass',1080,'글래스 · 도움이 필요한 한 사람을 먼저 알려주고, 끄덕이면 1:1로 이어줘요'],
- ['19_wall',1440,'서울 박스 벽'],
- ['20_wearable',1508,'웨어러블 · 스마트 링 제스처'],
- ['21_ch3',520,'운동이 끝나도, 우리 반은 이어져요'],
- ['22_report',1500,'앱 · 리포트'],
- ['23_cheer',1400,'앱 · 응원'],
- ['24_video',1180,'브랜드 영상 · No Matter Where, We Move.','film',[[884,614,150,150,'#play','브랜드 영상 재생','round play']]],
- ['25_film',1604,'영상 제작 · 장면 구성, 캐릭터 시트, 음악과 편집'],
- ['26_ch4',520,'이제 부스에서 직접 만나요','booth',[],[[PROTO,'연결 프로토타입 열기','c',352]]],
- ['27_booth',1139,'체험 부스',null,[],[[PROTO+'booth/index.html','부스 웹캠 체험','r',204]]],
- ['28_booth_dash',1621,'체험 부스 · 코치 대시보드와 부스 회원 앱 흐름',null,[],[[PROTO+'coach.html','코치 대시보드 열기','r',236],[PROTO+'m.html','회원 앱 열기','r',1487]]],
- ['29_enter',1380,'온라인 체험관 · 노마 회원이세요? 노마 코치세요? 역할을 선택해 보세요','enter',[
-   [503,493,310,310,BOOTH+'#jh','회원으로 입장 — 도쿄 원격 룸에서 정현이 되어 운동해요','round'],
+ ['00',1660,'NOMA GYM — 어디에 있든, 우리 반과 함께. 기간 · 팀 · 결과물','top'],
+ ['01',420,'이야기 흐름 · 문제에서 체험까지 7단계','overview'],
+ ['02',440,'01 문제와 리서치','research'],
+ ['03',560,'프로젝트 개요'],
+ ['04',1112,'배경'],
+ ['05',820,'How Might We'],
+ ['06',1112,'사용자 리서치'],
+ ['07',1290,'페르소나'],
+ ['08',440,'02 콘셉트','journey'],
+ ['09',1080,'핵심 경험'],
+ ['10',1060,'솔루션'],
+ ['11',942,'핵심 가치 · 회원은 끊기지 않고, 코치는 놓치지 않아요'],
+ ['12',1225,'고객 경험 지도'],
+ ['13',941,'서비스 블루프린트 · AI가 먼저 돕고, 어려우면 사람 코치에게 넘겨요'],
+ ['14',1299,'서비스 블루프린트 전체'],
+ ['15',1036,'연결 시스템'],
+ ['16',440,'03 브랜드','brand'],
+ ['17',1780,'브랜드 · 네이밍과 로고'],
+ ['18',1850,'디자인 시스템'],
+ ['19',1060,'노마로 연결된다'],
+ ['20',1712,'브랜드 · 어패럴과 굿즈'],
+ ['21',440,'04 공간','space'],
+ ['22',1533,'공간 · 한 층 조감도'],
+ ['23',964,'공간 디자인'],
+ ['24',5020,'공간 흐름 · 입장 게이트부터 리커버리룸까지'],
+ ['25',440,'05 제품','product'],
+ ['26',1300,'노마가 안다'],
+ ['27',732,'스마트 기기 5종'],
+ ['28',1508,'웨어러블 · 스마트 링 제스처'],
+ ['29',520,'수업 전 · 나에게 맞는 코칭 타입을 고르고 안면 자동 인식으로 입장해요',null,[],[[SCEN,'정현의 하루 보기','c',440]]],
+ ['30',1260,'앱 · 준비'],
+ ['31',1590,'앱 · 홈'],
+ ['32',520,'수업 중 · 노마 AI 코치가 분석하고, 필요한 순간 손만 드세요',null,[],[[SCEN,'소라의 수업 보기','c',400]]],
+ ['33',1821,'도쿄 원격 존'],
+ ['34',1080,'글래스 · 소라의 글래스'],
+ ['35',1440,'서울 박스 벽'],
+ ['36',520,'운동이 끝나도, 우리 반은 이어져요'],
+ ['37',1500,'앱 · 리포트'],
+ ['38',1400,'앱 · 응원'],
+ ['39',440,'06 브랜드 필름'],
+ ['40',1180,'브랜드 영상 · No Matter Where, We Move.','film',[[885,715,150,150,'#play','브랜드 영상 재생','round play']]],
+ ['41',1604,'영상 제작 · 장면 구성, 캐릭터 시트, 음악과 편집'],
+ ['42',990,'제작 과정'],
+ ['43',440,'07 체험 · 이제 직접 노마짐에 들어와 같이 운동해요','booth'],
+ ['44',1380,'온라인 체험관 · 노마 회원이세요? 노마 코치세요? 역할을 선택해 보세요','enter',[
+   [520,510,280,280,BOOTH+'#jh','회원으로 입장 — 도쿄 원격 룸에서 정현이 되어 운동해요','round'],
    [521,836,279,77,BOOTH+'#jh','회원으로 입장'],
-   [1107,493,310,310,BOOTH+'#sr','코치로 입장 — 서울 박스에서 소라의 글래스를 써 봐요','round'],
+   [1120,510,280,280,BOOTH+'#sr','코치로 입장 — 서울 박스에서 소라의 글래스를 써 봐요','round'],
    [1133,836,255,77,BOOTH+'#sr','코치로 입장'],
-   [872,1112,176,176,PROTO,'프로토타입 열기 (QR)','box'],
+   [880,1120,160,160,PROTO,'프로토타입 열기 (QR)','box'],
    [800,1290,320,36,PROTO,'프로토타입 링크 열기','box']]],
- ['30_ending',640,'Thank you for watching! 조현주 · 연수현 · 김부경']
+ ['45',640,'Thank you for watching! 조현주 · 연수현 · 김부경']
 ];
 document.getElementById('secs').innerHTML=S.map(([f,h,alt,id,hits=[],gos=[]],i)=>
  `<figure class="sec${i?'':' hero in'}"${id?` id="${id}"`:''} style="aspect-ratio:1920/${h}">`+
- `<img src="img/v5/${f}@2880.webp?v=3" srcset="img/v5/${f}@1440.webp?v=3 1440w, img/v5/${f}@2880.webp?v=3 2880w" sizes="100vw" width="1920" height="${h}" alt="${alt}"${i>1?' loading="lazy"':''} decoding="async">`+
+ `<img src="img/v6/${f}@2880.webp?v=1" srcset="img/v6/${f}@1440.webp?v=1 1440w, img/v6/${f}@2880.webp?v=1 2880w" sizes="100vw" width="1920" height="${h}" alt="${alt}"${i>1?' loading="lazy"':''} decoding="async">`+
  hits.map(([x,y,w,hh,u,l,c])=>{const st=`left:${x/19.2}%;top:${y/h*100}%;width:${w/19.2}%;height:${hh/h*100}%`;return u==='#play'?`<button type="button" class="hit ${c}" aria-label="${l}" style="${st}"></button>`:`<a class="hit ${c||''}" href="${u}"${u.startsWith(BOOTH)?'':' target="_blank" rel="noopener"'} aria-label="${l}" style="${st}"></a>`}).join('')+
  gos.map(go=>`<a class="go ${go[2]}" href="${go[0]}" target="_blank" rel="noopener" style="top:${go[3]/h*100}%">${go[1]}<i aria-hidden="true">↗</i></a>`).join('')+
  `</figure>`).join('');
