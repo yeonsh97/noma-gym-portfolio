@@ -399,6 +399,9 @@ scene.add(new THREE.HemisphereLight('#9cc7d0','#18120e',.55));
 const pl=(c,i,d,x,y,z)=>{const l=new THREE.PointLight(c,i,d,1.8);l.position.set(x,y,z);scene.add(l);return l};
 pl('#ffcf9c',13,12,-4.6,3.9,1.6);pl('#ffcf9c',10,11,2.6,4,10.2);pl('#58d8ce',5,8,0,2.4,6.2);pl('#ffcf9c',8,10,4.4,3.9,-3.6);
 
+// 스마트 링(모든 캐릭터 오른손) · 바닥 링(소라 반의 모든 회원)
+const RINGM=new THREE.MeshStandardMaterial({color:'#47E0D4',emissive:'#47E0D4',emissiveIntensity:1.1,roughness:.3,metalness:.4});
+const floorRing=(pl,r,o=.75)=>{[[r-.035,r],[r*.62-.02,r*.62]].forEach(([a,b],i)=>{const m=new THREE.Mesh(new THREE.RingGeometry(a,b,96),new THREE.MeshBasicMaterial({color:new THREE.Color('#47E0D4').multiplyScalar(1.3),transparent:true,opacity:i?o*.5:o,depthWrite:false}));m.position.z=.002;m.renderOrder=2;pl.add(m)});pl.ringC=pl.children;return pl};
 /* ---------- 정현 캐릭터 (머리 큰 둥근 스타일) ---------- */
 function mkChar(o={}){const mt=(c,r=.75)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0});
  const skin=mt(o.skin||'#f1c6a3',.7),hair=mt(o.hair||'#2b2420',.85),top=mt(o.top||'#57d6cc',.8),shorts=mt(o.shorts||'#3b4347',.85),legs=o.legs?mt(o.legs,.8):skin,shoe=mt(o.shoe||'#eef1f1',.6),dark=mt('#1b1d1f',.4),band=mt('#47E0D4',.5);
@@ -418,7 +421,7 @@ function mkChar(o={}){const mt=(c,r=.75)=>new THREE.MeshStandardMaterial({color:
  if(o.style==='bun'){add(head,sph(.255,32,24),hair,0,.21,-.05,1.02,1,.95);add(head,sph(.09,20,14),hair,0,.45,-.12)}
  const L={};[['L',1],['R',-1]].forEach(([k,s])=>{
   const arm=P('arm'+k);arm.position.set(s*.2,.31,0);body.add(arm);add(arm,cap(.055,.1),top,0,-.06,0,1,1,1);add(arm,cap(.048,.1),skin,0,-.17,0);
-  const hand=P('hand'+k);hand.position.y=-.27;arm.add(hand);add(hand,sph(.06),skin,0,0,0,.9,1,.9);
+  const hand=P('hand'+k);hand.position.y=-.27;arm.add(hand);add(hand,sph(.06),skin,0,0,0,.9,1,.9);if(k==='R'){const rg=add(hand,new THREE.TorusGeometry(.036,.011,10,28),RINGM,0,-.04,.005);rg.rotation.x=Math.PI/2;rg.name='smart ring'}
   const db=P('db'+k);db.visible=false;hand.add(db);db.position.set(0,-.02,.03);db.rotation.z=Math.PI/2;add(db,new THREE.CylinderGeometry(.014,.014,.16,10),dark,0,0,0);[-.075,.075].forEach(y=>{add(db,new THREE.CylinderGeometry(.05,.05,.05,8),dark,0,y,0);add(db,new THREE.CylinderGeometry(.052,.052,.012,8),band,0,y,0)});
   const th=P('thigh'+k);th.position.set(s*.085,-.02,0);hips.add(th);add(th,cap(.068,.07),shorts,0,-.07,0);
   const sh=P('shin'+k);sh.position.y=-.155;th.add(sh);add(sh,cap(.058,.07),legs,0,-.07,0);
@@ -451,15 +454,15 @@ const setTag=(c,n,l,col)=>{c.tag.material.map&&c.tag.material.map.dispose();c.ta
 const CLASS={on:0,t0:0,ppl:[],holo:null,hv:0,hslow:0};
 {const looks=[['지윤','pony','#2b2220','#57d6cc','#2e3438'],['민호','short','#1d1a18','#e9eef0','#2e3438'],['서연','pony','#3a2a22','#3b4347','#1e2224'],['태오','short','#22201e','#47E0D4','#1e2224'],['하린','bun','#2a201c','#bfc7c7','#2e3438'],['준','short','#151414','#2b5f5b','#3b4347'],['다은','pony','#4a3024','#57d6cc','#1e2224'],['유나','bun','#1d1a18','#e9eef0','#3b4347'],['도현','short','#2b2420','#3b4347','#1e2224']];
  const spots=[[-3.4,-2.9],[-1.15,-2.9],[1.15,-2.9],[-3.4,-.7],[-1.15,-.7],[1.15,-.7],[3.4,-.7],[-2.2,1.5],[0,1.5]];
- looks.forEach(([n,st,hc,tc,sc],i)=>{const c=mkChar({style:st,hair:hc,top:tc,shorts:sc,legs:st==='short'?null:sc,glasses:false});c.name=n;const [x,z]=spots[i];c.g.position.set(x,0,z);c.g.rotation.y=Math.PI;c.hold=1;c.tag.visible=false;c.ring=pool(x,z,1.5,'#47E0D4',.12);c.g.visible=c.ring.visible=false;CLASS.ppl.push(c)});
- const h=mkChar({});h.g.traverse(m=>{if(m.isMesh&&m!==h.sd&&m!==h.tag)m.material=holoM});h.sd.visible=false;h.g.position.set(3.4,0,-2.9);h.g.rotation.y=Math.PI;h.hold=1;h.ring=pool(3.4,-2.9,2.2,'#47E0D4',.3);h.g.visible=h.ring.visible=false;CLASS.holo=h;
+ looks.forEach(([n,st,hc,tc,sc],i)=>{const c=mkChar({style:st,hair:hc,top:tc,shorts:sc,legs:st==='short'?null:sc,glasses:false});c.name=n;const [x,z]=spots[i];c.g.position.set(x,0,z);c.g.rotation.y=Math.PI;c.hold=1;c.tag.visible=false;c.ring=floorRing(pool(x,z,1.5,'#47E0D4',.12),.62);c.g.visible=c.ring.visible=false;CLASS.ppl.push(c)});
+ const h=mkChar({});h.g.traverse(m=>{if(m.isMesh&&m!==h.sd&&m!==h.tag)m.material=holoM});h.sd.visible=false;h.g.position.set(3.4,0,-2.9);h.g.rotation.y=Math.PI;h.hold=1;h.ring=floorRing(pool(3.4,-2.9,2.2,'#47E0D4',.3),.62);h.g.visible=h.ring.visible=false;CLASS.holo=h;
  ['지윤','민호','준'].forEach(n=>{const c=CLASS.ppl.find(p=>p.name===n);c.info=1});}
 const OBST=()=>MODE==='sr'?[[3.4,-2.9],...CLASS.ppl.map(c=>[c.g.position.x,c.g.position.z])]:[];
 function classStep(dt,t){const on=MODE==='sr';CLASS.ppl.forEach((c,i)=>{c.g.visible=c.ring.visible=on;if(!on)return;
   if(CLASS.on){const ph=(t-CLASS.t0)/2.3+i*.035;c.d=ss(.15,.85,.5-.5*Math.cos(ph*Math.PI*2))}else c.d*=Math.exp(-dt*3);c.pose(dt,t,0);
   if(c.info){c.tag.visible=CLASS.on>0}});
  const h=CLASS.holo;h.g.visible=h.ring.visible=on&&holoM.uniforms.uA.value>.01;holoM.uniforms.uT.value=t;
- if(on){if(CLASS.on){CLASS.hp=(CLASS.hp||0)+dt/2.3*(CLASS.hslow?.72:1);h.d=ss(.15,.85,.5-.5*Math.cos(CLASS.hp*Math.PI*2))}else h.d*=Math.exp(-dt*3);h.vg+=(CLASS.hv-h.vg)*Math.min(1,dt*1.5);h.pose(dt,t,0);h.ring.material.opacity=.22+.08*Math.sin(t*2.2);h.ring.material.color.setRGB(mix(.28,1,h.vg),mix(.88,.42,h.vg),mix(.83,.37,h.vg))}}
+ if(on){if(CLASS.on){CLASS.hp=(CLASS.hp||0)+dt/2.3*(CLASS.hslow?.72:1);h.d=ss(.15,.85,.5-.5*Math.cos(CLASS.hp*Math.PI*2))}else h.d*=Math.exp(-dt*3);h.vg+=(CLASS.hv-h.vg)*Math.min(1,dt*1.5);h.pose(dt,t,0);h.ring.material.opacity=.22+.08*Math.sin(t*2.2);h.ring.material.color.setRGB(mix(.28,1,h.vg),mix(.88,.42,h.vg),mix(.83,.37,h.vg));h.ring.ringC.forEach(m=>m.material.color.setRGB(mix(.37,1.3,h.vg),mix(1.14,.55,h.vg),mix(1.08,.48,h.vg)))}}
 
 /* ---------- 소리 ---------- */
 let ac=null,mg=null,mute=false;
