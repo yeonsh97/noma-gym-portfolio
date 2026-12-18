@@ -7,7 +7,7 @@
 <meta name="claude:search" content="출장 중에도 원래 다니던 크로스핏 반과 함께 운동하는 하이브리드 피트니스 서비스 노마짐의 케이스 스터디 포트폴리오. 리서치, 브랜드, 디자인 시스템, 앱과 코치 대시보드 화면, 체험 부스를 어두운 민트 톤의 긴 스크롤 페이지로 보여 주고, 브랜드 영상 재생과 3D 온라인 체험관·프로토타입 링크가 있어요. 비핸스 같은 UX 프로젝트 소개 페이지예요.">
 <meta name="description" content="2026 커넥티드 경험디자인 Team 3 · 출장 중에도 우리 반과 함께 운동하는 하이브리드 크로스핏 서비스 노마짐의 케이스 스터디">
 <meta name="theme-color" content="#0B0E0D">
-<link rel="preload" as="image" href="img/v5/00_hero@2880.webp?v=2" imagesrcset="img/v5/00_hero@1440.webp?v=2 1440w, img/v5/00_hero@2880.webp?v=2 2880w" imagesizes="100vw">
+<link rel="preload" as="image" href="img/v5/00_hero@2880.webp?v=3" imagesrcset="img/v5/00_hero@1440.webp?v=3 1440w, img/v5/00_hero@2880.webp?v=3 2880w" imagesizes="100vw">
 <style>
 :root{--mint:#47E0D4;--bg:#0B0E0D}
 *{box-sizing:border-box}
@@ -138,7 +138,7 @@ const S=[
 ];
 document.getElementById('secs').innerHTML=S.map(([f,h,alt,id,hits=[],gos=[]],i)=>
  `<figure class="sec${i?'':' hero in'}"${id?` id="${id}"`:''} style="aspect-ratio:1920/${h}">`+
- `<img src="img/v5/${f}@2880.webp?v=2" srcset="img/v5/${f}@1440.webp?v=2 1440w, img/v5/${f}@2880.webp?v=2 2880w" sizes="100vw" width="1920" height="${h}" alt="${alt}"${i>1?' loading="lazy"':''} decoding="async">`+
+ `<img src="img/v5/${f}@2880.webp?v=3" srcset="img/v5/${f}@1440.webp?v=3 1440w, img/v5/${f}@2880.webp?v=3 2880w" sizes="100vw" width="1920" height="${h}" alt="${alt}"${i>1?' loading="lazy"':''} decoding="async">`+
  hits.map(([x,y,w,hh,u,l,c])=>{const st=`left:${x/19.2}%;top:${y/h*100}%;width:${w/19.2}%;height:${hh/h*100}%`;return u==='#play'?`<button type="button" class="hit ${c}" aria-label="${l}" style="${st}"></button>`:`<a class="hit ${c||''}" href="${u}"${u.startsWith(BOOTH)?'':' target="_blank" rel="noopener"'} aria-label="${l}" style="${st}"></a>`}).join('')+
  gos.map(go=>`<a class="go ${go[2]}" href="${go[0]}" target="_blank" rel="noopener" style="top:${go[3]/h*100}%">${go[1]}<i aria-hidden="true">↗</i></a>`).join('')+
  `</figure>`).join('');
