@@ -85,10 +85,12 @@ button.hit{border:0;padding:0;background:transparent;cursor:pointer}
 <header id="bar">
   <a class="logo" href="#top" aria-label="NOMA GYM · 맨 위로"><img src="img/logo_bar.png" alt="NOMA GYM" width="375" height="119"></a>
   <nav aria-label="섹션"><ul>
-    <li><a href="#overview" data-s>개요</a></li>
-    <li><a href="#research" data-s>리서치</a></li>
+    <li><a href="#research" data-s>문제</a></li>
+    <li><a href="#journey" data-s>컨셉</a></li>
     <li><a href="#brand" data-s>브랜드</a></li>
-    <li><a href="#journey" data-s>서비스</a></li>
+    <li><a href="#space" data-s>공간</a></li>
+    <li><a href="#product" data-s>제품</a></li>
+    <li><a href="#story" data-s>이야기</a></li>
     <li><a href="#booth" data-s>체험</a></li>
     <li><a href="https://kbg0705.github.io/noma-gym-online/" target="_blank" rel="noopener">프로토타입 ↗</a></li>
     <li class="keep"><a class="cta" href="#enter">온라인 체험관</a></li>
@@ -173,7 +175,7 @@ document.querySelectorAll('.sec').forEach(s=>io.observe(s));
 
 const bar=document.getElementById('bar'),prog=document.getElementById('prog'),cue=document.getElementById('cue');
 const hero=document.getElementById('top');
-const groups=['overview','research','brand','journey','booth','enter'].map(id=>document.getElementById(id));
+const groups=['research','journey','brand','space','product','story','booth'].map(id=>document.getElementById(id));
 const links=[...document.querySelectorAll('#bar a[href^="#"]')];
 let tick=0;
 function onScroll(){tick=0;
