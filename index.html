@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOMA GYM · 어디에 있든, 우리 반과 함께</title>
+<meta name="claude:search" content="출장 중에도 원래 다니던 크로스핏 반과 함께 운동하는 하이브리드 피트니스 서비스 노마짐의 케이스 스터디 포트폴리오. 리서치, 브랜드, 디자인 시스템, 앱과 코치 대시보드 화면, 체험 부스를 어두운 민트 톤의 긴 스크롤 페이지로 보여 주고, 브랜드 영상 재생과 3D 온라인 체험관·프로토타입 링크가 있어요. 비핸스 같은 UX 프로젝트 소개 페이지예요.">
+<meta name="description" content="2026 커넥티드 경험디자인 Team 3 · 출장 중에도 우리 반과 함께 운동하는 하이브리드 크로스핏 서비스 노마짐의 케이스 스터디">
+<meta name="theme-color" content="#0B0E0D">
+<link rel="preload" as="image" href="img/v5/00_hero@2880.webp" imagesrcset="img/v5/00_hero@1440.webp 1440w, img/v5/00_hero@2880.webp 2880w" imagesizes="100vw">
+<style>
+:root{--mint:#47E0D4;--bg:#0B0E0D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.5 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+
+/* 상단 바: 히어로를 지나면 나타나요 */
+#bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 clamp(16px,4vw,64px);background:rgba(11,14,13,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06);transform:translateY(-100%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+#bar.on{transform:none}
+#bar .logo{font-weight:800;letter-spacing:.18em;font-size:14px;white-space:nowrap}
+#bar .logo{display:flex;align-items:center}#bar .logo img{height:30px;width:auto}
+@media(max-width:760px){#bar .logo img{height:26px}}
+#bar ul{display:flex;align-items:center;gap:clamp(12px,2.2vw,36px);list-style:none;margin:0;padding:0}
+#bar ul a{font-size:14px;font-weight:500;color:rgba(255,255,255,.62);transition:color .2s}
+#bar ul a:hover,#bar ul a.on{color:#fff}
+#bar ul a.on{color:var(--mint)}
+#bar ul a.cta,#bar ul a.cta.on{color:#0B0E0D}
+#bar .cta{font-size:14px;font-weight:700;color:#0B0E0D;background:var(--mint);padding:8px 16px;border-radius:99px;white-space:nowrap}
+#bar .cta:hover{filter:brightness(1.08)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:760px){#bar ul li:not(.keep){display:none}#bar{height:52px}}
+
+/* 섹션 */
+.sec{position:relative;margin:0;background:var(--bg)}
+.sec>img{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.sec.in>img{opacity:1;transform:none}
+.sec.hero>img{opacity:1;transform:none;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.sec>img,.sec.hero>img{opacity:1;transform:none;transition:none;animation:none}html{scroll-behavior:auto}}
+
+/* 이미지 위 클릭 영역 */
+.hit{position:absolute;border-radius:99px;transition:box-shadow .25s,background .25s}
+.hit.round{border-radius:50%}
+.hit.box{border-radius:20px}
+.hit:hover,.hit:focus-visible{box-shadow:0 0 0 3px var(--mint),0 0 40px rgba(71,224,212,.45);outline:none}
+.hit.round:hover{background:rgba(71,224,212,.08)}
+
+/* 스크롤 안내 */
+#cue{position:fixed;left:50%;bottom:28px;z-index:10;transform:translateX(-50%);font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.55);transition:opacity .4s;pointer-events:none}
+#cue::after{content:"";display:block;width:1px;height:36px;margin:10px auto 0;background:linear-gradient(var(--mint),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#cue.off{opacity:0}
+/* 섹션 위 체험 버튼 */
+.go{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:.5em;transform:translateY(-50%);padding:.8em 1.5em;border-radius:99px;border:1.5px solid rgba(71,224,212,.55);background:rgba(71,224,212,.08);color:var(--mint);font-size:clamp(11px,1.04vw,20px);font-weight:700;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,color .2s,box-shadow .2s;opacity:0;transition:opacity .8s .3s,background .2s,color .2s,box-shadow .2s}
+.sec.in .go{opacity:1}
+.go.c{left:50%;transform:translate(-50%,-50%)}
+.go.r{right:6.25%}
+.go:hover,.go:focus-visible{background:var(--mint);color:#0B0E0D;box-shadow:0 0 36px rgba(71,224,212,.45);outline:none}
+.go i{font-style:normal;font-weight:500}
+/* 브랜드 영상 */
+#film{cursor:pointer}
+button.hit{border:0;padding:0;background:transparent;cursor:pointer}
+#film:hover .play{box-shadow:0 0 0 3px var(--mint),0 0 60px rgba(71,224,212,.5)}
+#vbox{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:clamp(12px,4vw,64px);background:rgba(5,7,7,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s}
+#vbox.on{opacity:1;pointer-events:auto}
+#vbox video{width:min(100%,calc((100vh - 120px)*16/9));aspect-ratio:16/9;background:#000;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#vbox .x{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+#vbox .x:hover{border-color:var(--mint);color:var(--mint)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header id="bar">
+  <a class="logo" href="#top" aria-label="NOMA GYM · 맨 위로"><img src="img/logo_bar.png" alt="NOMA GYM" width="375" height="119"></a>
+  <nav aria-label="섹션"><ul>
+    <li><a href="#overview" data-s>개요</a></li>
+    <li><a href="#research" data-s>리서치</a></li>
+    <li><a href="#brand" data-s>브랜드</a></li>
+    <li><a href="#journey" data-s>서비스</a></li>
+    <li><a href="#booth" data-s>체험 부스</a></li>
+    <li><a href="https://kbg0705.github.io/noma-gym-online/" target="_blank" rel="noopener">프로토타입 ↗</a></li>
+    <li class="keep"><a class="cta" href="#enter">온라인 체험관</a></li>
+  </ul></nav>
+  <i id="prog"></i>
+</header>
+<main id="secs"></main>
+<div id="cue">SCROLL</div>
+<div id="vbox" role="dialog" aria-modal="true" aria-label="브랜드 영상 No Matter Where, We Move." hidden>
+  <button class="x" type="button" aria-label="닫기">×</button>
+  <video controls playsinline preload="none" poster="img/v4/film_poster.webp"><source src="video/brand_film.mp4" type="video/mp4"></video>
+</div>
+<script>
+const PROTO='https://kbg0705.github.io/noma-gym-online/';
+const BOOTH='booth.html';
+const SCEN='https://claude.ai/artifact/BX1kpmwAYveKQGdVNML96L';   // 시나리오 프로토타입 (정현의 하루 · 소라의 수업)
+// 섹션 위 체험 버튼 [링크, 글자, 위치(c=가운데 / r=오른쪽), 세로 중심(1920 기준)]
+// [파일, 높이(1920 기준), 대체 텍스트, 앵커, 클릭 영역 [x,y,w,h,링크,이름,모양]]
+const S=[
+ ['00_hero',1660,'NOMA GYM — 어디에 있든, 우리 반과 함께. 도쿄와 서울이 한 반이 되는 컨셉 장면. 기간 · 팀 · 결과물','top'],
+ ['01_overview',560,'프로젝트 개요','overview'],
+ ['02_background',1112,'배경','research'],
+ ['03_hmw',820,'How Might We'],
+ ['04_research',1112,'사용자 리서치'],
+ ['05_persona',1290,'페르소나'],
+ ['06_journey',1243,'저니맵 · 출장 확정부터 우리 반 복귀까지, 정현의 하루'],
+ ['07_solution',1060,'솔루션'],
+ ['08_core',942,'핵심 가치 · 회원은 끊기지 않고, 코치는 놓치지 않아요'],
+ ['09_blueprint',941,'서비스 블루프린트 · AI가 먼저 돕고, 어려우면 사람 코치에게 넘겨요'],
+ ['10_brand',1780,'브랜드 · 네이밍과 로고','brand'],
+ ['11_ds',1850,'디자인 시스템'],
+ ['12_space',1514,'공간 디자인 · 서울 그룹 존과 도쿄 1인 존'],
+ ['13_ch1',520,'운동 가기 전, 정현의 아침을 준비해요','journey',[],[[SCEN,'정현의 하루 보기','c',352]]],
+ ['14_app_prep',1260,'앱 · 준비'],
+ ['15_app_home',1590,'앱 · 홈'],
+ ['16_ch2',520,'운동하는 동안, 도쿄와 서울이 한 반이 돼요',null,[],[[SCEN,'소라의 수업 보기','c',352]]],
+ ['17_tokyo',1821,'도쿄 원격 존'],
+ ['18_glass',1080,'글래스 · 도움이 필요한 한 사람을 먼저 알려주고, 끄덕이면 1:1로 이어줘요'],
+ ['19_wall',1440,'서울 박스 벽'],
+ ['20_wearable',1508,'웨어러블 · 스마트 링 제스처'],
+ ['21_ch3',520,'운동이 끝나도, 우리 반은 이어져요'],
+ ['22_report',1500,'앱 · 리포트'],
+ ['23_cheer',1400,'앱 · 응원'],
+ ['24_video',1180,'브랜드 영상 · No Matter Where, We Move.','film',[[884,614,150,150,'#play','브랜드 영상 재생','round play']]],
+ ['25_film',1604,'영상 제작 · 장면 구성, 캐릭터 시트, 음악과 편집'],
+ ['26_ch4',520,'이제 부스에서 직접 만나요','booth',[],[[PROTO,'연결 프로토타입 열기','c',352]]],
+ ['27_booth',1139,'체험 부스',null,[],[[PROTO+'booth/index.html','부스 웹캠 체험','r',204]]],
+ ['28_booth_dash',1621,'체험 부스 · 코치 대시보드와 부스 회원 앱 흐름',null,[],[[PROTO+'coach.html','코치 대시보드 열기','r',236],[PROTO+'m.html','회원 앱 열기','r',1487]]],
+ ['29_enter',1380,'온라인 체험관 · 노마 회원이세요? 노마 코치세요? 역할을 선택해 보세요','enter',[
+   [503,493,310,310,BOOTH+'#jh','회원으로 입장 — 도쿄 원격 룸에서 정현이 되어 운동해요','round'],
+   [521,836,279,77,BOOTH+'#jh','회원으로 입장'],
+   [1107,493,310,310,BOOTH+'#sr','코치로 입장 — 서울 박스에서 소라의 글래스를 써 봐요','round'],
+   [1133,836,255,77,BOOTH+'#sr','코치로 입장'],
+   [872,1112,176,176,PROTO,'프로토타입 열기 (QR)','box'],
+   [800,1290,320,36,PROTO,'프로토타입 링크 열기','box']]],
+ ['30_ending',640,'Thank you for watching! 조현주 · 연수현 · 김부경']
+];
+document.getElementById('secs').innerHTML=S.map(([f,h,alt,id,hits=[],gos=[]],i)=>
+ `<figure class="sec${i?'':' hero in'}"${id?` id="${id}"`:''} style="aspect-ratio:1920/${h}">`+
+ `<img src="img/v5/${f}@2880.webp" srcset="img/v5/${f}@1440.webp 1440w, img/v5/${f}@2880.webp 2880w" sizes="100vw" width="1920" height="${h}" alt="${alt}"${i>1?' loading="lazy"':''} decoding="async">`+
+ hits.map(([x,y,w,hh,u,l,c])=>{const st=`left:${x/19.2}%;top:${y/h*100}%;width:${w/19.2}%;height:${hh/h*100}%`;return u==='#play'?`<button type="button" class="hit ${c}" aria-label="${l}" style="${st}"></button>`:`<a class="hit ${c||''}" href="${u}"${u.startsWith(BOOTH)?'':' target="_blank" rel="noopener"'} aria-label="${l}" style="${st}"></a>`}).join('')+
+ gos.map(go=>`<a class="go ${go[2]}" href="${go[0]}" target="_blank" rel="noopener" style="top:${go[3]/h*100}%">${go[1]}<i aria-hidden="true">↗</i></a>`).join('')+
+ `</figure>`).join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+
+const bar=document.getElementById('bar'),prog=document.getElementById('prog'),cue=document.getElementById('cue');
+const hero=document.getElementById('top');
+const groups=['overview','research','brand','journey','booth','enter'].map(id=>document.getElementById(id));
+const links=[...document.querySelectorAll('#bar a[href^="#"]')];
+let tick=0;
+function onScroll(){tick=0;
+ const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+ bar.classList.toggle('on',y>hero.offsetHeight*.55);
+ cue.classList.toggle('off',y>40);
+ prog.style.transform=`scaleX(${H>0?y/H:0})`;
+ let cur='';for(const g of groups)if(g.getBoundingClientRect().top<innerHeight*.35)cur=g.id;
+ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+
+// 브랜드 영상
+const vbox=document.getElementById('vbox'),vid=vbox.querySelector('video');
+function openFilm(){vbox.hidden=false;requestAnimationFrame(()=>vbox.classList.add('on'));vid.currentTime=0;vid.play().catch(()=>{});vbox.querySelector('.x').focus()}
+function closeFilm(){vid.pause();vbox.classList.remove('on');setTimeout(()=>{vbox.hidden=true},300)}
+document.getElementById('film').addEventListener('click',openFilm);
+vbox.addEventListener('click',e=>{if(e.target===vbox||e.target.classList.contains('x'))closeFilm()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!vbox.hidden)closeFilm()});
+</script>
+</body>
+</html>
