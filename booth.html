@@ -36,6 +36,7 @@ a.txt{display:inline-flex;align-items:center;text-decoration:none}.txt{color:var
 #load{font-size:calc(15px*var(--u));color:var(--dim)}
 
 /* 안내 */
+#howto{position:fixed;left:50%;top:max(10vh,calc(72px*var(--u)));z-index:30;transform:translate(-50%,-8px);display:flex;align-items:center;gap:calc(10px*var(--u));padding:calc(12px*var(--u)) calc(22px*var(--u));border-radius:999px;border:1px solid rgba(71,224,212,.45);background:rgba(8,11,11,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#E8F1F0;font-size:calc(16px*var(--u));white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}#howto.on{opacity:1;transform:translate(-50%,0)}#howto b{color:var(--mint);font-weight:700}@media(max-width:640px){#howto{white-space:normal;text-align:center;width:86vw;justify-content:center}}
 #hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .8s}
 #hud.on{opacity:1}
 #hud button,#hud a{pointer-events:auto}#out{margin-right:calc(14px*var(--u))}#out .sm{display:none}@media(max-width:640px){#out{margin-right:0}#out .lg{display:none}#out .sm{display:inline}}
@@ -152,6 +153,8 @@ html:not(.touch) #hud.sq #goal{left:auto;right:6vw;transform:none;align-items:fl
   <form id="enter"><button class="mint" id="go" type="submit" disabled>정현으로 입장</button><button class="line" id="go2" type="button" disabled>소라로 입장</button><span id="load">체험관에 들어가는 중이에요</span></form>
   <p class="how"><span class="pc">바닥 클릭이나 WASD로 걷고, 드래그로 둘러보고, 휠로 확대·축소해요.</span><span class="mo">조이스틱으로 걷고, 화면을 밀어서 둘러봐요.</span></p>
 </section>
+
+<div id="howto" role="status"><b>이동 방법</b><span class="pc">WASD나 바닥 클릭으로 걷고, 드래그로 둘러봐요</span><span class="mo">조이스틱으로 걷고, 화면을 밀어서 둘러봐요</span></div>
 
 <section id="end" aria-live="polite">
   <h2 id="endh">도쿄에 있어도<br>우리 반이랑 같이 했어요</h2>
@@ -635,7 +638,7 @@ function step(dt){clk.t+=dt;const t=clk.t;wallU.uTime.value=t;film.uniforms.t.va
 const start=()=>{rest();$('hud').classList.add('on');const sr=MODE==='sr';cp.set(-.3,2.4,14.2);cl.set(0,1,8);
  $('endh').innerHTML=sr?'서울에 있어도<br>도쿄의 정현까지 한 반으로':'도쿄에 있어도<br>우리 반이랑 같이 했어요';$('endp').textContent=sr?'정현은 도쿄 신주쿠 3번 룸에서 같은 카운트로 운동했어요.':'서울 박스 링 존에는 내가 홀로그램으로 서 있었어요.';$('swap').textContent=sr?'정현 시점으로 보기':'소라 시점으로 보기';
  (sr?storySr:story)()};
-const enter=m=>{if($('go').disabled)return;MODE=m;audio();$('intro').classList.add('off');$('intro').inert=true;start()};
+const enter=m=>{if($('go').disabled)return;MODE=m;audio();$('intro').classList.add('off');$('intro').inert=true;start();const h=$('howto');setTimeout(()=>h.classList.add('on'),1200);setTimeout(()=>h.classList.remove('on'),7200)};
 $('enter').onsubmit=e=>{e.preventDefault();enter('jh')};$('go2').onclick=()=>enter('sr');$('swap').onclick=()=>{MODE=MODE==='sr'?'jh':'sr';start()};
 $('again').onclick=start;
 // 바로 입장하면 소리가 막혀 있을 수 있어 첫 터치·키에 다시 켬
