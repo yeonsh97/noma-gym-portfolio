@@ -43,8 +43,10 @@ img{display:block;width:100%;height:auto}
 /* 패럴랙스: 이미지가 섹션 틀 안에서 스크롤보다 느리게 움직여요 */
 .sec{overflow:hidden}
 .pl{position:relative;will-change:translate,scale}
-.hit.nav{border-radius:10px}
-.hit.nav:hover,.hit.nav:focus-visible{background:rgba(71,224,212,.12);box-shadow:0 0 0 2px var(--mint)}
+.hit.nav{border-radius:6px;transition:backdrop-filter .25s,-webkit-backdrop-filter .25s}
+.hit.nav::after{content:"";position:absolute;left:50%;right:50%;bottom:16%;height:2px;border-radius:2px;background:var(--mint);box-shadow:0 0 10px rgba(71,224,212,.7);transition:left .28s cubic-bezier(.2,.7,.2,1),right .28s cubic-bezier(.2,.7,.2,1)}
+.hit.nav:hover,.hit.nav:focus-visible{box-shadow:none;background:none;outline:none;backdrop-filter:brightness(2.6);-webkit-backdrop-filter:brightness(2.6)}
+.hit.nav:hover::after,.hit.nav:focus-visible::after{left:22%;right:22%}
 .sec.hero .pl{transform-origin:50% 30%}
 .sec.hero::after{content:"";position:absolute;inset:0;background:#0B0E0D;opacity:var(--dim,0);pointer-events:none}
 
