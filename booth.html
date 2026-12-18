@@ -470,7 +470,10 @@ function audio(){if(ac)return;try{ac=new (window.AudioContext||webkitAudioContex
  const g=ac.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.04,ac.currentTime+4);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=380;f.connect(g);g.connect(mg);[65.4,98,130.8,164.8].forEach((h,i)=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=h;o.detune.value=i*5-7;o.connect(f);o.start()})}catch(e){ac=null}}
 function note(f,t=0,d=.5,v=.16,type='sine',to){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g);g.connect(mg);o.start(n);o.stop(n+d+.05)}
 const sfx={bell(){note(1174,0,.5);note(1568,.11,.7)},ok(){note(784,0,.22,.12);note(1046,.07,.3,.12)},door(){note(180,0,.8,.12,'triangle',420)},on(){[261,329,392,523,784].forEach((f,i)=>note(f,i*.11,1.8,.09));note(70,0,2.2,.25,'sine',210)},tick(){note(660,0,.16,.16)},go(){note(1046,0,.6,.18)},rep(i){note([392,440,494,523,587,659,784][i%7],0,.45,.18,'triangle');note(90,0,.22,.3,'sine',50)},warn(){note(330,0,.5,.14,'square');note(330,.3,.5,.1,'square')},end(){[523,659,784,1046].forEach((f,i)=>note(f,i*.13,1.5,.12))}};
-$('snd').onclick=()=>{mute=!mute;if(mg)mg.gain.value=mute?0:.5;$('snd').textContent=mute?'소리 켜기':'소리 끄기'};
+// 문이 열리면 배경 음악이 서서히 커지며 반복 재생
+const BGM=new Audio('audio/door_bgm.mp3');BGM.loop=true;BGM.preload='auto';BGM.volume=0;let bgmT=null;
+function bgmOn(){if(!BGM.paused)return;BGM.currentTime=0;BGM.volume=0;BGM.muted=mute;BGM.play().catch(()=>{});clearInterval(bgmT);bgmT=setInterval(()=>{BGM.volume=Math.min(.55,BGM.volume+.03);if(BGM.volume>=.55)clearInterval(bgmT)},120)}
+$('snd').onclick=()=>{mute=!mute;if(mg)mg.gain.value=mute?0:.5;BGM.muted=mute;$('snd').textContent=mute?'소리 켜기':'소리 끄기'};
 
 /* ---------- 1인칭 이동 ---------- */
 const me={p:V(0,0,12),v:0,lock:true,yaw:Math.PI};let yaw=0,pitch=.32,dist=4,path=null,camMode='intro',look=0;
@@ -558,7 +561,7 @@ async function story(){const id=++run,live=()=>id===run;
  await until(()=>me.p.z<7.1&&Math.abs(me.p.x)<1.8);if(!live())return;path=null;
  me.lock=true;clock('07:25');phone(true,true);goal('수업 5분 전이에요');await screen('p0725',[3.4,79,93.2,7.8],'수업 알림 열기');if(!live())return;
  clock('07:28');goal('링, 패치, 덤벨이 모두 연결됐어요');await screen('p0728',BTN2,'입장하기');if(!live())return;
- me.lock=false;phone(false);$('gl').focus({preventScroll:true});sfx.door();DOOR.to=1;goal('문이 열렸어요. 바닥의 링 존에 서세요','',{to:V(0,0,SZ)});
+ me.lock=false;phone(false);$('gl').focus({preventScroll:true});sfx.door();bgmOn();DOOR.to=1;goal('문이 열렸어요. 바닥의 링 존에 서세요','',{to:V(0,0,SZ)});
  await until(()=>{if(me.p.z<4.6)clock('07:28','신주쿠 3번 룸');return Math.hypot(me.p.x,me.p.z-SZ)<.6});if(!live())return;
  // 벽이 반이 돼요
  me.lock=true;$('joy').classList.remove('on');path=[V(0,0,SZ)];goal();await sleep(500);path=null;DOOR.to=0;look=0;
@@ -579,7 +582,7 @@ async function story(){const id=++run,live=()=>id===run;
 async function storySr(){const id=++run,live=()=>id===run,H=CLASS.holo;
  camMode='walk';camK=2.2;clock('07:28','노마짐 서울 본점');sfx.on();await sleep(1400);if(!live())return;camK=4;
  goal('코치 글래스에 오늘 반 분석이 떴어요','도쿄의 정현은 잠을 덜 자서 AI가 무게를 낮췄어요');await glass('g_welcome','확인했어요');if(!live())return;glass();
- me.lock=false;$('joy').classList.add('on');$('gl').focus({preventScroll:true});sfx.door();DOOR.to=1;
+ me.lock=false;$('joy').classList.add('on');$('gl').focus({preventScroll:true});sfx.door();bgmOn();DOOR.to=1;
  goal('크로스핏 룸으로 들어가 반 앞 코치 자리에 서세요',TOUCH?'조이스틱으로 걷고, 화면을 밀어 둘러봐요':'바닥 클릭이나 WASD로 걷고, 드래그로 둘러보고, 휠로 확대·축소해요',{to:V(-4.6,0,-3.9)});
  spot.position.set(-4.6,0,-3.9);spot.visible=true;await until(()=>Math.hypot(me.p.x+4.6,me.p.z+3.9)<.7);if(!live())return;path=null;spot.visible=false;DOOR.to=0;
  me.lock=true;$('joy').classList.remove('on');goal();camMode='wide';{const y0=me.yaw,dy=wrap(.96-y0);tween(900,k=>me.yaw=y0+dy*ss(0,1,k))}
