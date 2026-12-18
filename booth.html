@@ -401,7 +401,7 @@ pl('#ffcf9c',13,12,-4.6,3.9,1.6);pl('#ffcf9c',10,11,2.6,4,10.2);pl('#58d8ce',5,8
 
 // 스마트 링(모든 캐릭터 오른손) · 바닥 링(소라 반의 모든 회원)
 const RINGM=new THREE.MeshStandardMaterial({color:'#47E0D4',emissive:'#47E0D4',emissiveIntensity:1.1,roughness:.3,metalness:.4});
-const floorRing=(pl,r,o=.75)=>{[[r-.035,r],[r*.62-.02,r*.62]].forEach(([a,b],i)=>{const m=new THREE.Mesh(new THREE.RingGeometry(a,b,96),new THREE.MeshBasicMaterial({color:new THREE.Color('#47E0D4').multiplyScalar(1.3),transparent:true,opacity:i?o*.5:o,depthWrite:false}));m.position.z=.002;m.renderOrder=2;pl.add(m)});pl.ringC=pl.children;return pl};
+const floorRing=(pl,r,o=1)=>{[[r-.07,r],[r*.66-.045,r*.66]].forEach(([a,b],i)=>{const m=new THREE.Mesh(new THREE.RingGeometry(a,b,96),new THREE.MeshBasicMaterial({color:new THREE.Color('#47E0D4').multiplyScalar(1.6),transparent:true,opacity:i?o*.6:o,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.z=.002;m.renderOrder=2;pl.add(m)});pl.ringC=pl.children;return pl};
 /* ---------- 정현 캐릭터 (머리 큰 둥근 스타일) ---------- */
 function mkChar(o={}){const mt=(c,r=.75)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0});
  const skin=mt(o.skin||'#f1c6a3',.7),hair=mt(o.hair||'#2b2420',.85),top=mt(o.top||'#57d6cc',.8),shorts=mt(o.shorts||'#3b4347',.85),legs=o.legs?mt(o.legs,.8):skin,shoe=mt(o.shoe||'#eef1f1',.6),dark=mt('#1b1d1f',.4),band=mt('#47E0D4',.5);
