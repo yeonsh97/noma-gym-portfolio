@@ -122,6 +122,8 @@ a.txt{display:inline-flex;align-items:center;text-decoration:none}.txt{color:var
  #goal small{font-size:calc(18px*var(--u))}
 }
 html:not(.touch) #hud.sq #goal{left:auto;right:6vw;transform:none;align-items:flex-end;text-align:right;width:min(34vw,calc(460px*var(--u)));bottom:calc(64px*var(--u))}
+/* 글래스가 오른쪽에 떠 있을 땐 링 버튼을 왼쪽으로 (글래스에 가려서 못 누르던 문제) */html:not(.touch) .glasson #hud.sq #goal{right:auto;left:6vw;align-items:flex-start;text-align:left}
+#glass.on{pointer-events:none}#glass #gtap{pointer-events:auto}
 @media(prefers-reduced-motion:reduce){#phone.buzz{animation:none}}
 </style>
 <script>/* 화면이 아주 넓게 그려지는 기기(배율 낮은 노트북·50% 확대)에서도 글자·폰·카드가 같은 비율로 보이게 */(function(){function u(){var v=Math.max(1,Math.min(innerWidth/1440,innerHeight/820));document.documentElement.style.setProperty("--u",v.toFixed(3))}u();addEventListener("resize",u)})()</script>
