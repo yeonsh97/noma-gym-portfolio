@@ -128,7 +128,19 @@ html:not(.touch) #hud.sq #goal{left:auto;right:6vw;transform:none;align-items:fl
 @media(prefers-reduced-motion:reduce){#phone.buzz{animation:none}}
 </style>
 <script>/* 화면이 아주 넓게 그려지는 기기(배율 낮은 노트북·50% 확대)에서도 글자·폰·카드가 같은 비율로 보이게 */(function(){function u(){var v=Math.max(1,Math.min(innerWidth/1440,innerHeight/820));document.documentElement.style.setProperty("--u",v.toFixed(3))}u();addEventListener("resize",u)})()</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<script>
+// 3D가 안 열리는 환경이면 멈춰 있지 말고 안내를 보여 줘요
+(function(){
+ var BACK='<br><a href="index.html#enter" style="color:#47E0D4;text-decoration:underline">케이스 스터디로 돌아가기</a>';
+ function say(m){var l=document.getElementById('load');if(!l)return;l.innerHTML=m+BACK;l.style.lineHeight='1.7';l.style.textAlign='center'}
+ var gl=false;try{var c=document.createElement('canvas');gl=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
+ document.addEventListener('DOMContentLoaded',function(){
+  if(!gl){say('이 브라우저에서는 3D 체험관을 열 수 없어요.<br>PC의 크롬이나 엣지 최신 버전으로 열어 주세요.<br><small>크롬 설정에서 그래픽 가속(하드웨어 가속)이 켜져 있어야 해요.</small>');return}
+  setTimeout(function(){say('체험관을 여는 데 시간이 오래 걸리고 있어요.<br>잠시 더 기다리거나, PC의 크롬이나 엣지에서 새로고침해 주세요.')},20000);
+ });
+})();
+</script>
 </head>
 <body>
 <canvas id="gl" tabindex="0" aria-label="노마짐 도쿄 원격 존 3D 공간"></canvas>
