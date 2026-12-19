@@ -134,10 +134,14 @@ html:not(.touch) #hud.sq #goal{left:auto;right:6vw;transform:none;align-items:fl
 (function(){
  var BACK='<br><a href="index.html#enter" style="color:#47E0D4;text-decoration:underline">케이스 스터디로 돌아가기</a>';
  function say(m){var l=document.getElementById('load');if(!l)return;l.innerHTML=m+BACK;l.style.lineHeight='1.7';l.style.textAlign='center'}
- var gl=false;try{var c=document.createElement('canvas');gl=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
+ var gl=false;try{var c=document.createElement('canvas');gl=!!c.getContext('webgl2')}catch(e){}
+ var failed=false;
+ window.__fail=function(e){if(failed)return;failed=true;var d=e&&(e.message||e.reason&&e.reason.message||e.reason||e)||'';say('3D 공간을 열지 못했어요.<br>PC의 크롬이나 엣지 최신 버전에서 새로고침해 주세요.<br><small style="opacity:.55">오류: '+String(d).slice(0,140).replace(/</g,'&lt;')+'</small>')};
+ window.addEventListener('error',function(e){if(document.getElementById('load'))window.__fail(e.error||e.message)});
+ window.addEventListener('unhandledrejection',function(e){if(document.getElementById('load'))window.__fail(e.reason)});
  document.addEventListener('DOMContentLoaded',function(){
   if(!gl){say('이 브라우저에서는 3D 체험관을 열 수 없어요.<br>PC의 크롬이나 엣지 최신 버전으로 열어 주세요.<br><small>크롬 설정에서 그래픽 가속(하드웨어 가속)이 켜져 있어야 해요.</small>');return}
-  setTimeout(function(){say('체험관을 여는 데 시간이 오래 걸리고 있어요.<br>잠시 더 기다리거나, PC의 크롬이나 엣지에서 새로고침해 주세요.')},20000);
+  setTimeout(function(){if(!failed)say('체험관을 여는 데 시간이 오래 걸리고 있어요.<br>잠시 더 기다리거나, PC의 크롬이나 엣지에서 새로고침해 주세요.')},20000);
  });
 })();
 </script>
@@ -636,7 +640,7 @@ function step(dt){clk.t+=dt;const t=clk.t;wallU.uTime.value=t;film.uniforms.t.va
   if(slow>50&&PR>PR_MIN){PR=Math.max(PR_MIN,PR*.85);slow=0;fast=0;size()}
   else if(fast>240&&PR<PR_MAX){PR=Math.min(PR_MAX,PR*1.15);fast=0;size()}}}
 (async()=>{
- await Promise.all(['700 40px Pretendard','500 40px Pretendard'].map(f=>document.fonts.load(f,'가')));
+ await Promise.all(['700 40px Pretendard','500 40px Pretendard'].map(f=>document.fonts.load(f,'가').catch(()=>{})));
  const ks=['logo','on','count','live','warn','coach','back','cheer','done','s0733','s0737','s0742'],tx=await Promise.all(ks.map(k=>tex(A[k])));ks.forEach((k,i)=>W[k]=tx[i]);
  const idleW=sub=>cvs(1600,900,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0c1615');g.addColorStop(1,'#050808');c.fillStyle=g;c.fillRect(0,0,w,h);const L=tx[0].image,lw=520,lh=lw*L.height/L.width;c.globalAlpha=.9;c.drawImage(L,(w-lw)/2,h/2-lh/2-40,lw,lh);c.globalAlpha=1;c.textAlign='center';c.fillStyle='#8FECE3';c.font='500 34px Pretendard';c.fillText(sub,w/2,h/2+lh/2+30)});W.idleJ=W.idle=idleW('서울 본점 · 07:30 크로스핏');W.idleS=idleW('오늘도 함께해 줘서 고마워요');
  const sg=(a,b)=>cvs(1024,300,(c,W2)=>{c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.font='700 120px Pretendard';c.fillText(a,W2/2,118);c.fillStyle='#8FECE3';c.font='500 56px Pretendard';c.fillText(b,W2/2,228)});SIGN.jh=sg('신주쿠 3번 룸','노마짐 도쿄');SIGN.sr=sg('본점 크로스핏 룸','노마짐 서울');
@@ -646,7 +650,7 @@ function step(dt){clk.t+=dt;const t=clk.t;wallU.uTime.value=t;film.uniforms.t.va
  window.__noma={CLASS,holoM,glass,get MODE(){return MODE},LF,full,LP,panel,FORM,judge,CH,scene,THREE,me,story,step,get mode(){return camMode},set mode(v){camMode=v},cp,cl,DOOR,wallU,renderer,route,get yaw(){return yaw},set yaw(v){yaw=v}};
  requestAnimationFrame(frame);$('go').disabled=$('go2').disabled=false;$('load').remove();
  if(DIRECT)setTimeout(()=>enter(DIRECT),0);
-})().catch(e=>{console.error(e);$('load').textContent='3D 공간을 열지 못했어요. 인터넷 연결을 확인하고 크롬에서 다시 열어 주세요.'});
+})().catch(e=>{console.error(e);window.__fail&&window.__fail(e)});
 const start=()=>{rest();$('hud').classList.add('on');const sr=MODE==='sr';cp.set(-.3,2.4,14.2);cl.set(0,1,8);
  $('endh').innerHTML=sr?'서울에 있어도<br>도쿄의 정현까지 한 반으로':'도쿄에 있어도<br>우리 반이랑 같이 했어요';$('endp').textContent=sr?'정현은 도쿄 신주쿠 3번 룸에서 같은 카운트로 운동했어요.':'서울 박스 링 존에는 내가 홀로그램으로 서 있었어요.';$('swap').textContent=sr?'정현 시점으로 보기':'소라 시점으로 보기';
  (sr?storySr:story)()};
